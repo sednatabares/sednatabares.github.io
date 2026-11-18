@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEDNA WUZ HERE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton+SC&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+    <style>
+        html, body, * {
+            cursor: none !important;
+        }
+        body {
+             background-color: rgb(0, 0, 0);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("img/static.gif");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 20px;
+        }
+        h1 {
+            color: rgb(240, 240, 240);
+            text-align: center;
+            font-size: 50px;
+            font-family: 'Anton SC', sans-serif;
+        }
+        button {
+            background-color: transparent;
+            color: rgb(240, 240, 240);
+            border: none;
+            padding: 16px 24px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 26px;
+            margin: 4px 2px;
+            font-family:'bebas neue', sans-serif;
+        }
+        button {
+    transition: transform 0.2s, color 0.2s;
+}
+button:hover {
+    transform: scale(1.05);
+}
+button:active {
+    color: rgb(255, 160, 250);
+}
+        button.selected {
+    color: rgb(255, 160, 250);
+}
+
+branding{ size:50px}
+        nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+       
+        footer {
+            position: fixed;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: rgb(214, 214, 214);
+           font-size: 25px;
+white-space: nowrap;
+            font-family: 'Anton SC', sans-serif;
+            transition: color 0.3s;
+            line-height: 1.0;
+        }
+        footer:hover {
+            color: rgb(255, 160, 250);
+        }
+        footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.opt {
+    width: 26vw;
+    height: auto;
+    transition: transform 0.2s;
+}
+
+.opt:hover {
+    transform: scale(1.05);
+}
+      
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 25px;
+            height: auto;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+view-transition-name: cursor;
+            image-rendering: pixelated;
+        }
+
+        ::view-transition-old(cursor) {
+    display: none;
+}
+::view-transition-new(cursor) {
+    animation: none;
+}
+        #cursor.over-button,
+        #cursor.over-image {
+            width: 35px;
+        }
+        @view-transition {
+    navigation: auto;
+}
+
+    </style>
+</head>
+<body>
+
+    <img id="cursor" src="img/cursor-normal.png" alt="">
+
+   <nav>
+    <button class="selected">+ ABOUT ME</button>
+    <button onclick="location.href='work.html'">WORK</button>
+    <button onclick="location.href='hitmeup.html'">HIT ME UP</button>
+</nav>
+
+
+    <footer><a href="sedna.html"><strong>SWH</strong></a></footer>
+
+    <script>
+        
+        const IMAGES = {
+            normal: "img/cursor-normal.png",
+            button: "img/cursor-button.png",
+            image:  "img/cursor-button.png",
+        };
+
+        const cursor = document.getElementById("cursor");
+        Object.values(IMAGES).forEach(src => { new Image().src = src; });
+
+      const saved = JSON.parse(sessionStorage.getItem("cursorPos") || "null");
+if (saved) {
+    cursor.style.left = saved.x + "px";
+    cursor.style.top  = saved.y + "px";
+    cursor.style.opacity = 1;
+}
+
+let lastX = saved ? saved.x : 0, lastY = saved ? saved.y : 0;
+
+document.addEventListener("mousemove", (e) => {
+    lastX = e.clientX;
+    lastY = e.clientY;
+    cursor.style.left = lastX + "px";
+    cursor.style.top  = lastY + "px";
+    cursor.style.opacity = 1;
+});
+
+
+window.addEventListener("pagehide", () => {
+    sessionStorage.setItem("cursorPos", JSON.stringify({ x: lastX, y: lastY }));
+});
+
+        document.addEventListener("mouseover", (e) => {
+            const target = e.target;
+            if (target.closest("button, a")) {
+                setCursor("button");
+            } else if (target.tagName === "IMG" && target !== cursor) {
+                setCursor("image");
+            } else {
+                setCursor("normal");
+            }
+        });
+
+        function setCursor(type) {
+            if (cursor.dataset.type === type) return;
+            cursor.dataset.type = type;
+            cursor.src = IMAGES[type];
+            cursor.className = type === "normal" ? "" : "over-" + type;
+        }
+
+        document.addEventListener("mouseleave", () => cursor.style.opacity = 0);
+        document.addEventListener("mouseenter", () => cursor.style.opacity = 1);
+
+      
+      
+        document.querySelectorAll("nav button").forEach(btn => {
+    btn.addEventListener("click", () => {
+        document.querySelectorAll("nav button").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+    });
+});
+    </script>
+</body>
+</html>
