@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEDNA WUZ HERE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Bebas+Neue&display=swap" rel="stylesheet">
+
+    <style>
+        html, body, * {
+            cursor: none !important;
+        }
+        body {
+            background-color: rgb(0, 0, 0);
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("img/static.gif");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            margin: 20px;
+            overflow: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        button {
+            background-color: transparent;
+            color: rgb(240, 240, 240);
+            border: none;
+            padding: 16px 24px;
+            text-align: center;
+            display: inline-block;
+            font-size: 26px;
+            margin: 4px 2px;
+            font-family: 'Bebas Neue', sans-serif;
+            transition: transform 0.2s, color 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        button:active,
+        button.selected {
+            color: rgb(255, 160, 250);
+        }
+
+        footer {
+            position: fixed;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            text-align: center;
+            color: rgb(214, 214, 214);
+            font-size: 25px;
+            white-space: nowrap;
+            font-family: 'Anton SC', sans-serif;
+            transition: color 0.3s;
+            line-height: 1.0;
+        }
+        footer:hover {
+            color: rgb(255, 160, 250);
+        }
+        footer a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+       
+        .social {
+            position: fixed;
+            right: 30px;
+            bottom: 10px;
+            display: flex;
+            gap: 16px;
+            z-index: 2;
+        }
+        .social-icon {
+            display: block;
+            width: 24px;
+            height: 24px;
+            background-color: rgb(137, 137, 137);
+            -webkit-mask: center / contain no-repeat;
+            mask: center / contain no-repeat;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .linkedin {
+            -webkit-mask-image: url("img/linkedin.png");
+            mask-image: url("img/linkedin.png");
+        }
+        .instagram {
+            -webkit-mask-image: url("img/instagram.png");
+            mask-image: url("img/instagram.png");
+        }
+        .social-icon:hover {
+            transform: scale(1.15);
+        }
+        .social-icon:active {
+            background-color: rgb(255, 160, 250);
+        }
+
+       
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 25px;
+            height: auto;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            view-transition-name: cursor;
+            image-rendering: pixelated;
+        }
+        .carousel-box {
+  
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("img/static.gif");
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.5;
+}
+        .carousel {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    opacity: 0.9;
+}
+.track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.slide {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 60px;
+    z-index: 2;
+}
+.arrow:hover {
+    transform: translateY(-50%) scale(1.15);
+}
+.prev { left: 20px; }
+.next { right: 20px; }
+
+
+.slide-title {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    font-family: 'Anton SC', sans-serif;
+    font-size: 14vw;
+    color: rgb(240, 240, 240);
+    text-decoration: none;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, color 0.2s;
+}
+.slide-title.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.6s ease 0.4s, color 0.2s;
+}
+.slide-title:hover {
+    color: rgb(255, 160, 250);
+}
+
+             .corner-sticker {
+    position: fixed;
+    bottom: -4vw;
+    right: -7vw;
+    width: 40vw;
+    z-index: 3;
+    view-transition-name: branding-sticker;
+}
+::view-transition-group(branding-sticker) {
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+        #cursor.over-button,
+        #cursor.over-image {
+            width: 35px;
+        }
+        ::view-transition-old(cursor) {
+            display: none;
+        }
+        ::view-transition-new(cursor) {
+            animation: none;
+        }
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <img id="cursor" src="img/cursor-normal.png" alt="">
+
+    <nav>
+        <button onclick="location.href='aboutme.html'">+ ABOUT ME</button>
+        <button class="" onclick="location.href='work.html'">WORK</button>
+        <button onclick="location.href='hitmeup.html'">HIT ME UP</button>
+    </nav>
+<img class="corner-sticker deco" src="img/brand.png" alt="branding">
+
+    <footer><a href="index.html"><strong>SWH</strong></a></footer>
+
+    <div class="social">
+        <a href="https://www.linkedin.com/in/sednawuzhere/" target="_blank">
+            <span class="social-icon linkedin"></span>
+        </a>
+        <a href="https://www.instagram.com/sednawuzhere/" target="_blank">
+            <span class="social-icon instagram"></span>
+        </a>
+    </div>
+    <div class="carousel">
+    <div class="track">
+        <img class="slide deco" src="img/esg.png" alt="">
+        <img class="slide deco" src="img/lobo.png" alt="">
+        <img class="slide deco" src="img/perro.png" alt="">
+    </div>
+    <div class="carousel-box"></div>
+
+    <a class="slide-title" href="esg.html">COME AWAY</a>
+    <a class="slide-title" href="lobo.html">SITGES</a>
+    <a class="slide-title" href="perro.html">GOOD BITE</a>
+
+    <button class="arrow prev">&lt;</button>
+    <button class="arrow next">&gt;</button>
+</div>
+
+    <script>
+        
+        const IMAGES = {
+            normal: "img/cursor-normal.png",
+            button: "img/cursor-button.png",
+            image:  "img/cursor-button.png",
+        };
+
+        const cursor = document.getElementById("cursor");
+        Object.values(IMAGES).forEach(src => { new Image().src = src; });
+
+        const saved = JSON.parse(sessionStorage.getItem("cursorPos") || "null");
+        if (saved) {
+            cursor.style.left = saved.x + "px";
+            cursor.style.top  = saved.y + "px";
+            cursor.style.opacity = 1;
+        }
+
+        let lastX = saved ? saved.x : 0, lastY = saved ? saved.y : 0;
+
+        document.addEventListener("mousemove", (e) => {
+            lastX = e.clientX;
+            lastY = e.clientY;
+            cursor.style.left = lastX + "px";
+            cursor.style.top  = lastY + "px";
+            cursor.style.opacity = 1;
+        });
+
+        window.addEventListener("pagehide", () => {
+            sessionStorage.setItem("cursorPos", JSON.stringify({ x: lastX, y: lastY }));
+        });
+
+        document.addEventListener("mouseover", (e) => {
+            const target = e.target;
+            if (target.closest("button, a")) {
+                setCursor("button");
+            } else if (target.tagName === "IMG" && target !== cursor && !target.classList.contains("deco")) {
+                setCursor("image");
+            } else {
+                setCursor("normal");
+            }
+        });
+
+        function setCursor(type) {
+            if (cursor.dataset.type === type) return;
+            cursor.dataset.type = type;
+            cursor.src = IMAGES[type];
+            cursor.className = type === "normal" ? "" : "over-" + type;
+        }
+
+        document.addEventListener("mouseleave", () => cursor.style.opacity = 0);
+        document.addEventListener("mouseenter", () => cursor.style.opacity = 1);
+              
+
+        const track = document.querySelector(".track");
+        const slides = [...document.querySelectorAll(".slide")];
+        const titles = [...document.querySelectorAll(".slide-title")];
+        const total = slides.length;
+
+        track.appendChild(slides[0].cloneNode(true));
+        track.insertBefore(slides[total - 1].cloneNode(true), slides[0]);
+
+        let index = 1;          
+        let moving = false;
+
+        function setPosition(animate) {
+            track.style.transition = animate ? "" : "none";
+            track.style.transform = `translateX(-${index * 100}vw)`;
+        }
+        setPosition(false);
+
+      
+        function showTitle() {
+            const real = (index - 1 + total) % total;
+            titles.forEach((t, i) => t.classList.toggle("visible", i === real));
+        }
+        showTitle();
+
+        function move(direction) {
+            if (moving) return;     
+            moving = true;
+            titles.forEach(t => t.classList.remove("visible"));   
+            index += direction;
+            setPosition(true);
+        }
+
+        track.addEventListener("transitionend", () => {
+            if (index === 0) {
+                index = total;
+                setPosition(false);
+            } else if (index === total + 1) {
+                index = 1;
+                setPosition(false);
+            }
+            moving = false;
+            showTitle();          
+        });
+
+        document.querySelector(".next").addEventListener("click", () => move(1));
+        document.querySelector(".prev").addEventListener("click", () => move(-1));
+    </script>
+        
+</body>
+</html>

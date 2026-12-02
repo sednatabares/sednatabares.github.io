@@ -128,6 +128,58 @@ view-transition-name: cursor;
         @view-transition {
     navigation: auto;
 }
+.social {
+    position: fixed;
+    right: 30px;
+    bottom: 10px;
+    display: flex;
+    gap: 16px;
+    z-index: 2;
+}
+.social-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-color: rgb(137, 137, 137);
+    -webkit-mask: center / contain no-repeat;
+    mask: center / contain no-repeat;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.linkedin {
+    -webkit-mask-image: url("img/linkedin.png");
+    mask-image: url("img/linkedin.png");
+}
+.instagram {
+    -webkit-mask-image: url("img/instagram.png");
+    mask-image: url("img/instagram.png");
+}
+.social-icon:hover {
+    transform: scale(1.15);
+}
+.social-icon:active {
+    background-color: rgb(255, 160, 250);
+}
+.to-editorial {
+    view-transition-name: editorial-sticker;
+}
+::view-transition-group(editorial-sticker) {
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+.to-branding {
+    view-transition-name: branding-sticker;
+}
+::view-transition-group(branding-sticker) {
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+.to-ux {
+    view-transition-name: ux-sticker;
+}
+::view-transition-group(ux-sticker) {
+    animation-duration: 0.7s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
 
     </style>
 </head>
@@ -140,12 +192,24 @@ view-transition-name: cursor;
     <button class="selected">WORK</button>
     <button onclick="location.href='hitmeup.html'">HIT ME UP</button>
 </nav>
+
 <div class="menuwork">
-    <img class="opt" src="img/brand.png" alt="branding">
-    <img class="opt" src="img/editorial.png" alt="opcion 2">
-    <img class="opt" src="img/UX.png" alt="opcion 3">
+    <a href="branding.html"><img class="opt to-branding" src="img/brand.png" alt="branding"></a>
+    <a href="editorial.html"><img class="opt to-editorial" src="img/editorial.png" alt="editorial"></a>
+    <a href="ux.html"><img class="opt to-ux" src="img/UX.png" alt="UX"></a>
+    
 </div>
-    <footer><a href="sedna.html"><strong>SWH</strong></a></footer>
+
+    <footer><a href="index.html"><strong>SWH</strong></a></footer>
+
+    <div class="social">
+    <a href="https://www.linkedin.com/in/sednawuzhere/" target="_blank">
+        <span class="social-icon linkedin"></span>
+    </a>
+    <a href="https://www.instagram.com/sednawuzhere/" target="_blank">
+        <span class="social-icon instagram"></span>
+    </a>
+</div>
 
     <script>
         

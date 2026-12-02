@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300&display=swap" rel="stylesheet">
     <style>
         html, body, * {
             cursor: none !important;
@@ -35,9 +36,55 @@
             font-size: 4.5vw;
             display:block;
             margin-left:4vw;
-            margin-top:7vw;
+            margin-top:4vw;
             font-family: 'Special Gothic Expanded One', sans-serif;
         }
+        .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 56vw;
+    height: 20vw;
+    float: left;
+    clear: left;
+    margin-left: 4vw;
+    margin-top: -1vw;
+}
+.contact button {
+    align-self: flex-end;
+    margin-top: -15px;
+}
+.contact input,
+.contact textarea {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 20px;
+    color: rgb(240, 240, 240);
+    background-color: transparent;
+    border: 1px solid rgb(240, 240, 240);
+    border-radius: 12px;
+    padding: 16px;
+    outline: none;
+}
+.contact textarea {
+    height: 250px;
+    resize: none;
+}
+.contact input:focus,
+.contact textarea:focus {
+    border-color: rgb(255, 160, 250);
+}
+.contact input::placeholder,
+.contact textarea::placeholder {
+    color: rgb(150, 150, 150);
+}
+.contact button {
+    align-self: flex-end;
+    margin-top: -10px
+    
+}
         button {
             background-color: transparent;
             color: rgb(240, 240, 240);
@@ -116,7 +163,7 @@ white-space: nowrap;
     display: block;
     transition: transform 0.2s;
     position: fixed;
-    bottom: 5vw;
+    bottom: 3vw;
     left: 5vw;
     opacity: 0.95;
 }
@@ -150,6 +197,38 @@ view-transition-name: cursor;
     navigation: auto;
 }
 
+.social {
+    position: fixed;
+    right: 30px;
+    bottom: 10px;
+    display: flex;
+    gap: 16px;
+    z-index: 2;
+}
+.social-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-color: rgb(137, 137, 137);
+    -webkit-mask: center / contain no-repeat;
+    mask: center / contain no-repeat;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.linkedin {
+    -webkit-mask-image: url("img/linkedin.png");
+    mask-image: url("img/linkedin.png");
+}
+.instagram {
+    -webkit-mask-image: url("img/instagram.png");
+    mask-image: url("img/instagram.png");
+}
+.social-icon:hover {
+    transform: scale(1.15);
+}
+.social-icon:active {
+    background-color: rgb(255, 160, 250);
+}
+
     </style>
 </head>
 <body>
@@ -161,18 +240,38 @@ view-transition-name: cursor;
     <button onclick="location.href='work.html'">WORK</button>
     <button class="selected">HIT ME UP</button>
 </nav>
-
-<h1>LET'S COLLABORATE</h1>
 <div class="camera">
     <img class="cam deco" src="img/camera.gif" alt="camera">
   
 </div>
+
+<h1>LET'S COLLABORATE</h1>
+
+<form class="contact" action="https://formsubmit.co/TU-CORREO@ejemplo.com" method="POST">
+    <input type="hidden" name="_subject" value="New message from SEDNA WUZ HERE">
+    <input type="hidden" name="_captcha" value="false">
+
+    <input type="email" name="email" placeholder="your email" required>
+    <textarea name="message" placeholder="tell me something nice..." required></textarea>
+    <button type="submit">SEND</button>
+</form>
+
+
 <div class="smile">
     <img class="smile deco" src="img/smile.png" alt="smile">
   
 </div>
 
-    <footer><a href="sedna.html"><strong>SWH</strong></a></footer>
+    <footer><a href="index.html"><strong>SWH</strong></a></footer>
+
+    <div class="social">
+    <a href="https://www.linkedin.com/in/sednawuzhere/" target="_blank">
+        <span class="social-icon linkedin"></span>
+    </a>
+    <a href="https://www.instagram.com/sednawuzhere/" target="_blank">
+        <span class="social-icon instagram"></span>
+    </a>
+</div>
 
     <script>
         
@@ -209,7 +308,7 @@ window.addEventListener("pagehide", () => {
 
         document.addEventListener("mouseover", (e) => {
             const target = e.target;
-            if (target.closest("button, a")) {
+            if (target.closest("button, a, input, textarea")) {
                 setCursor("button");
            } else if (target.tagName === "IMG" && target !== cursor && !target.classList.contains("deco")) {
                 setCursor("image");
@@ -236,6 +335,32 @@ window.addEventListener("pagehide", () => {
         btn.classList.add("selected");
     });
 });
+
+        const form = document.querySelector(".contact");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector("button");
+            btn.textContent = "SENDING...";
+
+            try {
+                const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+                    body: JSON.stringify(Object.fromEntries(new FormData(form)))
+                });
+
+                if (res.ok) {
+                    btn.textContent = "SENT";
+                    btn.disabled = true;
+                    form.reset();
+                } else {
+                    btn.textContent = "TRY AGAIN";
+                }
+            } catch {
+                btn.textContent = "TRY AGAIN";
+            }
+        });
     </script>
 </body>
 </html>

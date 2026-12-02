@@ -5,12 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SEDNA WUZ HERE</title>
 
+  
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton+SC&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300&display=swap" rel="stylesheet">
 
     <style>
         html, body, * {
@@ -24,11 +32,17 @@
     background-attachment: fixed;
     margin: 20px;
         }
-        h1 {
-            color: rgb(240, 240, 240);
-            text-align: center;
-            font-size: 50px;
-            font-family: 'Anton SC', sans-serif;
+       h1 {
+            color: rgb(255, 255, 255);
+            float: left;
+            font-size: 4.5vw;
+            display:block;
+            margin-left:4vw;
+            margin-top:4vw;
+            font-family: 'Special Gothic Expanded One', sans-serif;
+           
+            opacity: 0.9;
+z-index:2;
         }
         button {
             background-color: transparent;
@@ -93,7 +107,45 @@ white-space: nowrap;
 .opt:hover {
     transform: scale(1.05);
 }
-      
+     
+.sticker {
+    width: 40vw;
+    display: block;
+    transition: transform 0.2s;
+    position: fixed;
+    bottom:3vw;
+    left: 0.5vw;
+    opacity: 0.95;
+    
+}
+.NAME {
+    width: 42vw;
+    display: block;
+    transition: transform 0.2s;
+    position: fixed;
+    top:18vw;
+    left: 4.0vw;
+    opacity: 0.90;
+    
+}
+
+.ad {
+    width: 17vw;
+    position: fixed;
+    top: 23vw;
+    right: 24vw;
+    z-index: 3;
+    opacity: 0;
+    rotate: 8deg;
+}
+.ad.show {
+    animation: stick 0.45s  0.3s ease-out forwards;
+}
+@keyframes stick {
+    0%   { opacity: 0; transform: scale(1.4); }
+    60%  { opacity: 1; transform: scale(0.95); }
+    100% { opacity: 1; transform: scale(1); }
+}
         #cursor {
             position: fixed;
             top: 0;
@@ -121,6 +173,47 @@ view-transition-name: cursor;
         @view-transition {
     navigation: auto;
 }
+.social {
+    position: fixed;
+    right: 30px;
+    bottom: 10px;
+    display: flex;
+    gap: 16px;
+    z-index: 2;
+}
+.social-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-color: rgb(137, 137, 137);
+    -webkit-mask: center / contain no-repeat;
+    mask: center / contain no-repeat;
+    transition: transform 0.2s, background-color 0.2s;
+}
+.linkedin {
+    -webkit-mask-image: url("img/linkedin.png");
+    mask-image: url("img/linkedin.png");
+}
+.instagram {
+    -webkit-mask-image: url("img/instagram.png");
+    mask-image: url("img/instagram.png");
+}
+.social-icon:hover {
+    transform: scale(1.15);
+}
+.social-icon:active {
+    background-color: rgb(255, 160, 250);
+}
+#paper {
+    width: 35vw;
+    display:block;
+    transition: transform 0.2s;
+    float: right;
+    margin-top:30px;
+    margin-right: 1vw;
+    opacity: 0.99;
+    
+}
 
     </style>
 </head>
@@ -133,9 +226,28 @@ view-transition-name: cursor;
     <button onclick="location.href='work.html'">WORK</button>
     <button onclick="location.href='hitmeup.html'">HIT ME UP</button>
 </nav>
+<h1>WHO AM I ?</h1>
 
+    <div class="profile">
+    <img id="paper" class="deco" src="img/foto-papel.gif" alt="foto">
+  
+</div>
 
-    <footer><a href="sedna.html"><strong>SWH</strong></a></footer>
+    <img class="ad deco" src="img/ad.png" alt="as advertised">
+
+<div class="NAME">
+    <img class="NAME" src="img/NAME.png" alt="sticker">
+</div>
+    <footer><a href="index.html"><strong>SWH</strong></a></footer>
+
+    <div class="social">
+    <a href="https://www.linkedin.com/in/sednawuzhere/" target="_blank">
+        <span class="social-icon linkedin"></span>
+    </a>
+    <a href="https://www.instagram.com/sednawuzhere/" target="_blank">
+        <span class="social-icon instagram"></span>
+    </a>
+</div>
 
     <script>
         
@@ -174,7 +286,7 @@ window.addEventListener("pagehide", () => {
             const target = e.target;
             if (target.closest("button, a")) {
                 setCursor("button");
-            } else if (target.tagName === "IMG" && target !== cursor) {
+            } else if (target.tagName === "IMG" && target !== cursor && !target.classList.contains("deco")) {
                 setCursor("image");
             } else {
                 setCursor("normal");
@@ -199,6 +311,22 @@ window.addEventListener("pagehide", () => {
         btn.classList.add("selected");
     });
 });
+
+       
+        const paper = document.getElementById("paper");
+        const ad = document.querySelector(".ad");
+        let paperTimer;
+
+        window.addEventListener("pageshow", () => {
+            clearTimeout(paperTimer);
+            ad.classList.remove("show");                       
+            paper.src = "img/foto-papel.gif?" + Date.now();    
+            paperTimer = setTimeout(() => {
+                paper.src = "img/foto-papel-final.png";        
+                void ad.offsetWidth;
+                ad.classList.add("show");                      
+            }, 1600);
+        });
     </script>
 </body>
 </html>
